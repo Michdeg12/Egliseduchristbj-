@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Église du Christ au Bénin — Portail Officiel 2025</title>
+  <meta name="description" content="Portail officiel de recensement général 2025 des assemblées de l'Église du Christ au Bénin.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ══════════ NAVIGATION ══════════ -->
+<nav id="navbar">
+  <a href="#accueil" class="nav-brand">
+    <img src="logo.png" alt="Logo Église du Christ au Bénin" class="nav-logo">
+    <div class="nav-name">
+      <span class="nav-name-top">Église du Christ</span>
+      <span class="nav-name-bot">République du Bénin</span>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#stats-section">Statistiques</a></li>
+    <li><a href="#assemblees">Assemblées</a></li>
+    <li><a href="#activites">Activités</a></li>
+    <li><a href="#coordinateurs" class="nav-cta">Connexion</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="hero-logo-wrap">
+      <img src="logo.png" alt="Église du Christ au Bénin">
+    </div>
+    <p class="hero-verse">« Toutes les Églises du Christ vous saluent » — Romains 16:16</p>
+    <h1 class="hero-title">Église du Christ<br><em>au Bénin</em></h1>
+    <p class="hero-sub">Portail officiel de recensement général 2025. 12 zones, 133 assemblées, plus de 6 000 fidèles à travers tout le Bénin.</p>
+    <div class="hero-ctas">
+      <a href="#assemblees" class="btn-primary">🗺 Voir les assemblées</a>
+      <a href="#coordinateurs" class="btn-ghost">🔐 Espace coordinateur</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num" id="statZones">0</span><span class="stat-lbl">Zones</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num" id="statAssemblees">0</span><span class="stat-lbl">Assemblées</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num" id="statFideles">0</span><span class="stat-lbl">Fidèles</span></div>
+      <div class="stat-sep"></div>
+      <div class="stat"><span class="stat-num" id="statCollecte">0</span><span class="stat-lbl">FCFA / dim.</span></div>
+    </div>
+  </div>
+  <div class="hero-flag-bar">
+    <span class="flag-green"></span><span class="flag-yellow"></span><span class="flag-red"></span>
+  </div>
+</section>
+
+<!-- ══════════ BILAN NATIONAL ══════════ -->
+<section class="section sect-stats" id="stats-section">
+  <div class="section-inner">
+    <div class="section-hd centered">
+      <span class="section-tag">Recensement Février 2025</span>
+      <h2 class="section-title">Bilan National</h2>
+      <div class="title-bar centered-bar"></div>
+      <p class="section-sub centered-sub">Synthèse du recensement général de l'Église du Christ au Bénin — comparatif 2021–2025.</p>
+    </div>
+    <div class="bilan-grid">
+      <div class="bilan-card">
+        <div class="bilan-icon">🏛️</div>
+        <div class="bilan-num">133</div>
+        <div class="bilan-lbl">Assemblées</div>
+        <div class="bilan-delta up">+12 vs 2021</div>
+      </div>
+      <div class="bilan-card">
+        <div class="bilan-icon">📖</div>
+        <div class="bilan-num">100</div>
+        <div class="bilan-lbl">Prédicateurs</div>
+        <div class="bilan-delta">actifs</div>
+      </div>
+      <div class="bilan-card highlight">
+        <div class="bilan-icon">👥</div>
+        <div class="bilan-num">6 045</div>
+        <div class="bilan-lbl">Membres</div>
+        <div class="bilan-delta up">+1 249 (26%) vs 2021</div>
+      </div>
+      <div class="bilan-card">
+        <div class="bilan-icon">💰</div>
+        <div class="bilan-num">534 410</div>
+        <div class="bilan-lbl">FCFA / Dimanche</div>
+        <div class="bilan-delta up">+91 510 (21%) vs 2021</div>
+      </div>
+      <div class="bilan-card">
+        <div class="bilan-icon">👨</div>
+        <div class="bilan-num">979</div>
+        <div class="bilan-lbl">Hommes</div>
+        <div class="bilan-delta"></div>
+      </div>
+      <div class="bilan-card">
+        <div class="bilan-icon">👩</div>
+        <div class="bilan-num">1 564</div>
+        <div class="bilan-lbl">Femmes</div>
+        <div class="bilan-delta up">+112 (8%) vs 2021</div>
+      </div>
+      <div class="bilan-card">
+        <div class="bilan-icon">👦</div>
+        <div class="bilan-num">2 516</div>
+        <div class="bilan-lbl">Enfants</div>
+        <div class="bilan-delta up">+139 (6%) vs 2021</div>
+      </div>
+      <div class="bilan-card">
+        <div class="bilan-icon">📊</div>
+        <div class="bilan-num">12</div>
+        <div class="bilan-lbl">Zones actives</div>
+        <div class="bilan-delta">à travers le Bénin</div>
+      </div>
+    </div>
+    <!-- Bouton PDF national (visible si connecté admin, ou toujours visible) -->
+    <div class="pdf-download-bar" id="pdfNationalBar">
+      <p>📄 Télécharger le rapport national complet au format PDF</p>
+      <button class="btn-primary" id="btnDownloadNational">⬇ Télécharger le PDF National</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CARTE ASSEMBLÉES (accès public — noms et localisation seulement) ══════════ -->
+<section class="section sect-map" id="assemblees">
+  <div class="section-inner">
+    <div class="section-hd">
+      <span class="section-tag">Localisation</span>
+      <h2 class="section-title">Toutes les Assemblées</h2>
+      <div class="title-bar"></div>
+      <p class="section-sub">Retrouvez chaque assemblée sur la carte. <strong>Les effectifs et collectes sont réservés aux coordinateurs connectés.</strong></p>
+    </div>
+    <!-- Filtre zones -->
+    <div class="map-filters">
+      <button class="filter-btn active" data-zone="all">Toutes les zones</button>
+      <button class="filter-btn" data-zone="zone1">Zone 1</button>
+      <button class="filter-btn" data-zone="zone2">Zone 2</button>
+      <button class="filter-btn" data-zone="zone3">Zone 3</button>
+      <button class="filter-btn" data-zone="zone4">Zone 4</button>
+      <button class="filter-btn" data-zone="zone5">Zone 5</button>
+      <button class="filter-btn" data-zone="zone6">Zone 6</button>
+      <button class="filter-btn" data-zone="zone7">Zone 7</button>
+      <button class="filter-btn" data-zone="zone8">Zone 8</button>
+      <button class="filter-btn" data-zone="zone9">Zone 9</button>
+      <button class="filter-btn" data-zone="zone10">Zone 10</button>
+      <button class="filter-btn" data-zone="zone11">Zone 11</button>
+      <button class="filter-btn" data-zone="zone12">Zone 12</button>
+    </div>
+    <div class="map-layout">
+      <aside class="map-panel">
+        <div class="map-panel-hd">
+          <h3>Assemblées <span class="count-badge" id="mapCount">0</span></h3>
+        </div>
+        <div class="map-search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="mapSearch" class="map-search" placeholder="Rechercher…" aria-label="Rechercher">
+        </div>
+        <div class="assembly-list" id="assemblyList" role="list"></div>
+      </aside>
+      <div id="map" role="region" aria-label="Carte des assemblées"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ ACTIVITÉS DES ZONES ══════════ -->
+<section class="section sect-activites" id="activites">
+  <div class="section-inner">
+    <div class="section-hd">
+      <span class="section-tag">Vie des zones</span>
+      <h2 class="section-title">Activités & Annonces</h2>
+      <div class="title-bar"></div>
+      <p class="section-sub">Actualités, événements et activités publiés par les coordinateurs de zone.</p>
+    </div>
+    <div class="activites-grid" id="activitesGrid">
+      <!-- Injecté par JS -->
+      <div class="no-activites" id="noActivites">
+        <p>📢 Aucune activité publiée pour le moment. Les coordinateurs de zone peuvent publier depuis leur espace privé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONNEXION COORDINATEUR ══════════ -->
+<section class="section sect-login" id="coordinateurs">
+  <div class="section-inner">
+    <div class="login-layout">
+      <div class="login-info">
+        <span class="section-tag tag-light">Espace privé</span>
+        <h2 class="section-title light">Portail des<br>Coordinateurs</h2>
+        <div class="title-bar bar-red"></div>
+        <p class="section-sub light">Connectez-vous avec le code confidentiel de votre zone pour gérer vos assemblées et publier vos activités.</p>
+        <ul class="feature-list">
+          <li>Consulter les effectifs et collectes de votre zone</li>
+          <li>Mettre à jour les informations des assemblées</li>
+          <li>Publier des activités avec images et vidéos</li>
+          <li>Soumettre le rapport PDF au Bureau du Comité</li>
+          <li>Contribuer aux statistiques nationales</li>
+        </ul>
+      </div>
+      <div class="login-card" id="loginCard">
+        <div class="login-card-hd">
+          <div class="login-icon">🔐</div>
+          <h3>Connexion</h3>
+          <p>Identifiants fournis par le Bureau du Comité</p>
+        </div>
+        <div class="alert alert-error" id="loginError" role="alert">⚠️ Code incorrect. Veuillez réessayer.</div>
+        <div class="form-group">
+          <label for="loginZone">Zone</label>
+          <select id="loginZone"><option value="">— Sélectionner votre zone —</option></select>
+        </div>
+        <div class="form-group">
+          <label for="loginCode">Code d'accès confidentiel</label>
+          <input type="password" id="loginCode" placeholder="••••••••••" autocomplete="new-password">
+        </div>
+        <button class="btn-primary btn-full" id="loginBtn">Se connecter →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ DASHBOARD ══════════ -->
+<section id="dashboard" class="dashboard" hidden>
+  <header class="dash-header">
+    <div class="dash-header-left">
+      <h2 id="dashTitle">Tableau de bord</h2>
+      <p id="dashCoord" class="dash-coord"></p>
+    </div>
+    <div class="dash-header-right">
+      <span class="zone-pill" id="dashZonePill"></span>
+      <button class="btn-send" id="btnDownloadZone">⬇ PDF de ma zone</button>
+      <button class="btn-send" id="btnOpenSend">📧 Envoyer rapport</button>
+      <button class="btn-logout" id="btnLogout">↩ Déconnexion</button>
+    </div>
+  </header>
+
+  <!-- Tabs navigation -->
+  <div class="dash-tabs">
+    <button class="dash-tab active" data-tab="tab-assemblees">🏛️ Assemblées</button>
+    <button class="dash-tab" data-tab="tab-activites">📢 Activités</button>
+    <button class="dash-tab" data-tab="tab-stats">📊 Statistiques</button>
+  </div>
+
+  <div class="dash-body">
+
+    <!-- TAB 1 : Assemblées -->
+    <div class="tab-pane active" id="tab-assemblees">
+      <div class="stat-cards">
+        <div class="stat-card"><div class="stat-card-icon icon-blue">🏛️</div><div><div class="stat-card-num" id="dStatAssemblees">0</div><div class="stat-card-lbl">Assemblées</div></div></div>
+        <div class="stat-card"><div class="stat-card-icon icon-red">👥</div><div><div class="stat-card-num" id="dStatFideles">0</div><div class="stat-card-lbl">Fidèles</div></div></div>
+        <div class="stat-card"><div class="stat-card-icon icon-green">💰</div><div><div class="stat-card-num" id="dStatCollecte">0</div><div class="stat-card-lbl">FCFA / sem.</div></div></div>
+        <div class="stat-card"><div class="stat-card-icon icon-gold">📖</div><div><div class="stat-card-num" id="dStatPred">0</div><div class="stat-card-lbl">Prédicateurs</div></div></div>
+      </div>
+      <div class="table-card">
+        <div class="table-card-hd">
+          <h3>Assemblées de la zone</h3>
+          <button class="btn-add" id="btnAddAssembly">＋ Ajouter une assemblée</button>
+        </div>
+        <div class="table-scroll">
+          <table id="dashTable">
+            <thead>
+              <tr>
+                <th>N°</th><th>Assemblée</th><th>Évangéliste</th><th>Contact</th>
+                <th>H.</th><th>F.</th><th>Enf.</th><th>Total</th>
+                <th>Collecte/Dim.</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="dashTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="send-bar">
+        <div class="send-bar-text">
+          <strong>Mettre à jour le bilan national</strong>
+          <p>Vos données seront intégrées au rapport national et un PDF sera généré.</p>
+        </div>
+        <button class="btn-send" id="btnUpdateNational">🔄 Publier vers le national</button>
+      </div>
+    </div>
+
+    <!-- TAB 2 : Activités -->
+    <div class="tab-pane" id="tab-activites">
+      <div class="act-toolbar">
+        <h3>Activités publiées par votre zone</h3>
+        <button class="btn-add" id="btnAddActivite">＋ Publier une activité</button>
+      </div>
+      <div class="activites-dash-grid" id="activitesDashGrid">
+        <p class="no-act-msg" id="noActDash">Aucune activité publiée. Cliquez sur « Publier » pour commencer.</p>
+      </div>
+    </div>
+
+    <!-- TAB 3 : Statistiques zone -->
+    <div class="tab-pane" id="tab-stats">
+      <div class="stats-zone-wrap">
+        <h3>Synthèse de la zone</h3>
+        <div id="zoneStatsContent"></div>
+      </div>
+    </div>
+
+  </div><!-- .dash-body -->
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Logo" class="footer-logo">
+        <div>
+          <p class="footer-name">Église du Christ au Bénin</p>
+          <p class="footer-ref">« Toutes les Églises du Christ vous saluent » — Romains 16:16</p>
+          <p class="footer-desc">Portail officiel de recensement général 2025 — 12 zones, 133 assemblées.</p>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#stats-section">Bilan national</a></li>
+          <li><a href="#assemblees">Assemblées</a></li>
+          <li><a href="#activites">Activités</a></li>
+          <li><a href="#coordinateurs">Coordinateurs</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Bureau du Comité</h4>
+        <ul>
+          <li><a href="mailto:michdeg32@gmail.com">michdeg32@gmail.com</a></li>
+          <li><a href="#">Comité National 2025</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Église du Christ au Bénin — Recensement Général</p>
+      <div class="benin-flag"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ MODAL : Assemblée ══════════ -->
+<div class="modal-overlay" id="assemblyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 id="modalTitle">Ajouter une assemblée</h3>
+      <button class="modal-close" data-close="assemblyModal" aria-label="Fermer">✕</button>
+    </div>
+    <input type="hidden" id="editIndex">
+    <div class="form-row-2">
+      <div class="form-group"><label for="fAssemblee">Nom de l'assemblée *</label><input type="text" id="fAssemblee" placeholder="Ex : KPANROU Centre"></div>
+      <div class="form-group"><label for="fEvangeliste">Nom de l'Évangéliste *</label><input type="text" id="fEvangeliste" placeholder="Ex : HIHEAGLO Yao"></div>
+    </div>
+    <div class="form-row-2">
+      <div class="form-group"><label for="fContact">Contact</label><input type="tel" id="fContact" placeholder="Ex : 0167554909" pattern="[0-9]{8,10}"><span class="field-hint">8 à 10 chiffres</span></div>
+      <div class="form-group"><label for="fCollecte">Collecte moy./Dimanche (FCFA)</label><input type="number" id="fCollecte" min="0" placeholder="Ex : 4965"></div>
+    </div>
+    <div class="form-group"><label for="fSignature">Signature du Dirigeant</label><input type="text" id="fSignature" placeholder="Nom complet signataire"></div>
+    <div class="form-section-hd">📊 Effectifs moyens</div>
+    <div class="form-row-3">
+      <div class="form-group"><label for="fHommes">Hommes</label><input type="number" id="fHommes" min="0" placeholder="0"></div>
+      <div class="form-group"><label for="fFemmes">Femmes</label><input type="number" id="fFemmes" min="0" placeholder="0"></div>
+      <div class="form-group"><label for="fEnfants">Enfants</label><input type="number" id="fEnfants" min="0" placeholder="0"></div>
+    </div>
+    <div class="form-section-hd">📍 Localisation GPS</div>
+    <div class="form-row-2">
+      <div class="form-group"><label for="fLat">Latitude</label><input type="number" id="fLat" step="any" placeholder="Ex : 6.4500"><span class="field-hint">Bénin : 6.0 – 12.5</span></div>
+      <div class="form-group"><label for="fLng">Longitude</label><input type="number" id="fLng" step="any" placeholder="Ex : 2.3500"><span class="field-hint">Bénin : 1.0 – 3.8</span></div>
+    </div>
+    <div class="form-group"><label for="fVille">Ville / Quartier</label><input type="text" id="fVille" placeholder="Ex : Abomey-Calavi"></div>
+    <div class="modal-ft">
+      <button class="btn-cancel" data-close="assemblyModal">Annuler</button>
+      <button class="btn-primary" id="btnSaveAssembly">💾 Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODAL : Activité ══════════ -->
+<div class="modal-overlay" id="activiteModal" role="dialog" aria-modal="true" aria-labelledby="activiteModalTitle">
+  <div class="modal">
+    <div class="modal-hd">
+      <h3 id="activiteModalTitle">Publier une activité</h3>
+      <button class="modal-close" data-close="activiteModal" aria-label="Fermer">✕</button>
+    </div>
+    <input type="hidden" id="editActiviteIndex">
+    <div class="form-group"><label for="fActTitre">Titre de l'activité *</label><input type="text" id="fActTitre" placeholder="Ex : Campagne d'évangélisation à Zinvié"></div>
+    <div class="form-row-2">
+      <div class="form-group"><label for="fActDate">Date</label><input type="date" id="fActDate"></div>
+      <div class="form-group"><label for="fActLieu">Lieu</label><input type="text" id="fActLieu" placeholder="Ex : Zinvié Centre"></div>
+    </div>
+    <div class="form-group"><label for="fActDesc">Description / Commentaire *</label><textarea id="fActDesc" rows="4" placeholder="Décrivez l'activité, les résultats, les participants…"></textarea></div>
+    <div class="form-group">
+      <label for="fActMedia">Image ou Vidéo (URL)</label>
+      <input type="url" id="fActMedia" placeholder="https://… (lien image ou vidéo YouTube)">
+      <span class="field-hint">Collez un lien vers une image en ligne ou une vidéo YouTube</span>
+    </div>
+    <div class="form-group">
+      <label for="fActType">Type de média</label>
+      <select id="fActType">
+        <option value="image">Image</option>
+        <option value="youtube">Vidéo YouTube</option>
+        <option value="aucun">Aucun média</option>
+      </select>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-cancel" data-close="activiteModal">Annuler</button>
+      <button class="btn-primary" id="btnSaveActivite">📢 Publier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ MODAL : Envoi rapport ══════════ -->
+<div class="modal-overlay" id="sendModal" role="dialog" aria-modal="true" aria-labelledby="sendModalTitle">
+  <div class="modal modal-sm">
+    <div class="modal-hd">
+      <h3 id="sendModalTitle">📧 Envoyer le rapport</h3>
+      <button class="modal-close" data-close="sendModal" aria-label="Fermer">✕</button>
+    </div>
+    <p class="send-modal-intro">Rapport envoyé à : <strong>michdeg32@gmail.com</strong></p>
+    <div class="form-group"><label for="senderEmail">Votre email (copie)</label><input type="email" id="senderEmail" placeholder="coordinateur@email.com"></div>
+    <div class="form-group"><label for="senderMessage">Observations (optionnel)</label><textarea id="senderMessage" rows="3" placeholder="Notes…"></textarea></div>
+    <div class="info-box"><strong>Contenu :</strong> zone, coordinateur, liste des assemblées avec effectifs, collectes et signatures.</div>
+    <div class="modal-ft">
+      <button class="btn-cancel" data-close="sendModal">Annuler</button>
+      <button class="btn-primary" id="btnConfirmSend">📤 Envoyer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TOAST & OVERLAY ══════════ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sending-overlay" id="sendingOverlay" aria-hidden="true">
+  <div class="big-spinner"></div>
+  <p id="sendingMsg">Génération du PDF…</p>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
